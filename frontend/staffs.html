@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Staff Page</title>
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body>
+    <main class="dashboard-shell">
+      <header class="dashboard-header">
+        <div>
+          <p class="eyebrow">Staff Page</p>
+          <h1>Meet the staff directory</h1>
+        </div>
+        <div class="header-actions">
+          <a id="staffBackLink" class="dashboard-link" href="/index.html">Back</a>
+          <button id="staffLogoutButton" class="button secondary" type="button">
+            Logout
+          </button>
+        </div>
+      </header>
+
+      <section class="panel">
+        <div class="panel-heading">
+          <h2>Staff members</h2>
+          <p>View the current staff names and contact details managed by the admin.</p>
+        </div>
+        <div id="staffDirectoryList" class="staff-grid"></div>
+      </section>
+    </main>
+    <script src="/js/common.js"></script>
+    <script src="/js/staffs.js"></script>
+  </body>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Login</title>
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body>
+    <main class="auth-layout">
+      <section class="auth-card">
+        <a class="back-link" href="/index.html">Back to home</a>
+        <p class="eyebrow">Student Portal</p>
+        <h1>Sign in to view your records</h1>
+        <form id="studentLoginForm" class="stack-form">
+          <label>
+            <span>Email</span>
+            <input type="email" name="email" required />
+          </label>
+          <label>
+            <span>Password</span>
+            <input type="password" name="password" required />
+          </label>
+          <button class="button primary" type="submit">Login</button>
+        </form>
+        <p id="studentLoginMessage" class="status-message"></p>
+      </section>
+    </main>
+    <script src="/js/common.js"></script>
+    <script src="/js/student-login.js"></script>
+  </body>
+</html>

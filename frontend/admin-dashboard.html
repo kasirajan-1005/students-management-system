@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body>
+    <main class="dashboard-shell">
+      <header class="dashboard-header">
+        <div>
+          <p class="eyebrow">Admin Dashboard</p>
+          <h1>Manage students, staff, attendance, and announcements</h1>
+        </div>
+        <div class="header-actions">
+          <a class="dashboard-link" href="/staffs.html">Staff Page</a>
+          <button id="adminLogoutButton" class="button secondary" type="button">
+            Logout
+          </button>
+        </div>
+      </header>
+
+      <section class="dashboard-grid">
+        <article class="panel">
+          <div class="panel-heading">
+            <h2>Create student account</h2>
+            <p>Add a student and optionally upload a profile picture.</p>
+          </div>
+          <form id="createStudentForm" class="stack-form" enctype="multipart/form-data">
+            <label>
+              <span>Name</span>
+              <input type="text" name="name" required />
+            </label>
+            <label>
+              <span>Email</span>
+              <input type="email" name="email" required />
+            </label>
+            <label>
+              <span>Password</span>
+              <input type="password" name="password" required />
+            </label>
+            <label>
+              <span>Profile picture</span>
+              <input type="file" name="profilePic" accept="image/*" />
+            </label>
+            <button class="button primary" type="submit">Create student</button>
+          </form>
+          <p id="createStudentMessage" class="status-message"></p>
+        </article>
+
+        <article class="panel">
+          <div class="panel-heading">
+            <h2>Publish announcement</h2>
+            <p>Post updates that all students can see after login.</p>
+          </div>
+          <form id="announcementForm" class="stack-form" enctype="multipart/form-data">
+            <label>
+              <span>Title</span>
+              <input type="text" name="title" required />
+            </label>
+            <label>
+              <span>Message</span>
+              <textarea name="message" rows="5" required></textarea>
+            </label>
+            <label>
+              <span>Photo or video</span>
+              <input type="file" name="media" accept="image/*,video/*" />
+            </label>
+            <button class="button primary" type="submit">Post announcement</button>
+          </form>
+          <p id="announcementMessage" class="status-message"></p>
+        </article>
+
+        <article class="panel">
+          <div class="panel-heading">
+            <h2>Mark attendance</h2>
+            <p>Select a student, date, and attendance status.</p>
+          </div>
+          <form id="attendanceForm" class="stack-form">
+            <label>
+              <span>Student</span>
+              <select name="studentId" id="attendanceStudentSelect" required>
+                <option value="">Select a student</option>
+              </select>
+            </label>
+            <label>
+              <span>Date</span>
+              <input type="date" name="date" id="attendanceDateInput" required />
+            </label>
+            <label>
+              <span>Status</span>
+              <select name="status" required>
+                <option value="present">Present</option>
+                <option value="absent">Absent</option>
+              </select>
+            </label>
+            <button class="button primary" type="submit">Save attendance</button>
+          </form>
+          <p id="attendanceMessage" class="status-message"></p>
+        </article>
+
+        <article class="panel wide-panel">
+          <div class="panel-heading">
+            <h2>Staff directory</h2>
+            <p>Add staff members for the dedicated staff page.</p>
+          </div>
+          <form id="staffForm" class="stack-form">
+            <label>
+              <span>Name</span>
+              <input type="text" name="name" required />
+            </label>
+            <label>
+              <span>Designation</span>
+              <input type="text" name="designation" required />
+            </label>
+            <label>
+              <span>Department</span>
+              <input type="text" name="department" />
+            </label>
+            <label>
+              <span>Email</span>
+              <input type="email" name="email" />
+            </label>
+            <button class="button primary" type="submit">Add staff member</button>
+          </form>
+          <p id="staffMessage" class="status-message"></p>
+          <div id="staffList" class="staff-list"></div>
+        </article>
+
+        <article class="panel wide-panel">
+          <div class="panel-heading">
+            <h2>Students</h2>
+            <p>Review every student and update profile pictures when needed.</p>
+          </div>
+          <div id="studentList" class="student-list"></div>
+        </article>
+
+        <article class="panel wide-panel">
+          <div class="panel-heading">
+            <h2>Recent announcements</h2>
+            <p>Latest updates currently visible to students.</p>
+          </div>
+          <div id="announcementList" class="announcement-list"></div>
+        </article>
+      </section>
+    </main>
+    <script src="/js/common.js"></script>
+    <script src="/js/admin-dashboard.js"></script>
+  </body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Dashboard</title>
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body>
+    <main class="dashboard-shell">
+      <header class="dashboard-header">
+        <div>
+          <p class="eyebrow">Student Dashboard</p>
+          <h1>Your profile, attendance, and announcements</h1>
+        </div>
+        <div class="header-actions">
+          <a class="dashboard-link" href="/staffs.html">Staff Page</a>
+          <button id="studentLogoutButton" class="button secondary" type="button">
+            Logout
+          </button>
+        </div>
+      </header>
+
+      <section class="student-dashboard-grid">
+        <article class="panel">
+          <div class="panel-heading">
+            <h2>Profile</h2>
+            <p>Your account details managed by the administrator.</p>
+          </div>
+          <div id="studentProfile" class="profile-card"></div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-heading">
+            <h2>Announcements</h2>
+            <p>Latest notices shared by the admin, including photos and videos.</p>
+          </div>
+          <div id="studentAnnouncementList" class="announcement-list"></div>
+        </article>
+
+        <article class="panel wide-panel">
+          <div class="panel-heading">
+            <h2>Attendance</h2>
+            <p>Your attendance records are listed below.</p>
+          </div>
+          <div id="attendanceTableWrapper" class="table-wrapper"></div>
+        </article>
+      </section>
+    </main>
+    <script src="/js/common.js"></script>
+    <script src="/js/student-dashboard.js"></script>
+  </body>
+</html>
